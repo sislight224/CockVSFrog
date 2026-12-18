@@ -137,3 +137,58 @@ dd{margin:0}
   h1{font-size:clamp(40px,11vh,64px);-webkit-text-stroke-width:9px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Arcade lobby and match panels */
+:root{--ink:#28203e;--plum:#423461;--paper:#fff8e6;--red:#ed4754}
+#menu{pointer-events:auto;justify-content:center;justify-content:safe center;gap:clamp(16px,4vh,50px);background:repeating-conic-gradient(from 6deg at 50% 45%,#ffffff12 0deg 9deg,transparent 9deg 18deg)}
+h1{font-size:clamp(38px,min(11vw,12vh),116px);text-transform:uppercase;white-space:nowrap;transform:rotate(-3deg);letter-spacing:-.035em}
+h1 span:first-child{color:#ffdc46}
+h1 span:last-child{color:#99ee60}
+h1 small{display:inline-block;transform:rotate(10deg);color:white;letter-spacing:0;-webkit-text-stroke-width:.17em}
+.setup,#guide,#over{background:radial-gradient(#e8b85d26 1px,transparent 1.5px) 0 0/12px 12px,var(--paper);box-shadow:inset 0 0 0 5px white,0 7px var(--ink),0 15px 24px #24143645}
+.setup{flex:none;gap:8px}
+legend,dt{color:#67527a;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+fieldset label{flex:1}
+fieldset span{border:2px solid #cdbda7;box-shadow:0 2px #cfb89d;display:flex;align-items:center;justify-content:center;gap:6px;padding:3px;overflow:hidden}
+fieldset input{z-index:1}
+fieldset input:checked+span{border-color:var(--ink);box-shadow:0 3px var(--ink),inset 0 2px #fff8}
+#side-frog:checked+span{background:#a5ec71}
+fieldset img{width:40px;margin:-6px 0 -3px}
+fieldset:last-of-type span{flex-direction:column;gap:3px;padding:0 0 4px;font-size:14px}
+fieldset:last-of-type img{width:100%;height:clamp(34px,7vh,60px);object-fit:cover;object-position:center bottom;margin:0}
+.big{background:linear-gradient(#ff7160,#e53251);text-shadow:0 2px #ae2443;box-shadow:inset 0 3px #ffffff70,0 5px var(--ink);text-transform:uppercase}
+#start{flex:1}
+#hud section{box-shadow:inset 0 3px white,0 4px var(--ink),0 8px 14px #25173133}
+#hud .now{outline:3px solid white}
+.bar i{background-image:linear-gradient(#ffffff66 40%,transparent 40%),repeating-linear-gradient(90deg,transparent 0 9%,#30224133 9% 10%)!important}
+#deck{background:repeating-linear-gradient(120deg,#ffffff04 0 12px,transparent 12px 24px),linear-gradient(#503c71,#302547);box-shadow:inset 0 3px #ffffff26}
+nav button{background:#24183875;color:white}
+nav button[aria-pressed=false]{color:#efb8be}
+#items button,.moves button{background-image:linear-gradient(#fff9,transparent 65%,#e0af652f)}
+#items button[aria-pressed=true]{outline:3px solid white}
+#items canvas{filter:drop-shadow(0 3px 1px #46234436)}
+#hop:not(.alarm){background:#a5ec71}
+#guide::backdrop,#stage:has(#over:not([hidden])) #game{backdrop-filter:blur(4px)}
+#over:not([hidden]){box-shadow:0 7px var(--ink),0 0 0 100vmax #22153688}
+#over h2,#guide h2{color:#673e88}
+tbody tr:nth-child(odd),#guidelist li:nth-child(odd){background:#f6dfad66}
+@media(min-width:800px){
+ #hud .hp{padding-left:72px;position:relative}
+ .hp:before{content:"";position:absolute;left:4px;bottom:0;width:64px;height:68px;background:url(../images/chick.png) center bottom/contain no-repeat}
+ .hp.frog:before{background-image:url(../images/frog.png)}
+}
+@media(max-width:860px) and (min-height:700px){
+ #menu{justify-content:space-between}
+}
+@media(max-width:480px){
+ #menu{padding-inline:8px}
+ fieldset span,fieldset:last-of-type span{font-size:12px}
+ #start{padding-inline:6px;font-size:21px}
+ .go{gap:6px}
+ h1{-webkit-text-stroke-width:7px}
+}
+@media(max-height:620px){
+ .setup{gap:4px}
+ fieldset span{min-height:35px}
+ fieldset img{width:32px}
+}

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="images/chick.png">
 <title>Chick vs. Frog</title>
 <meta name="claude:search" content="Chick vs. Frog is a turn-based 2D cartoon artillery game, like Dogs vs. Cats. A chick in an eggshell helmet and a frog in a lily-pad hat walk, hop and lob 18 silly things at each other, from rubber ducks to a cow. Play the computer or a friend on one device, on a farm, swamp, kitchen counter or the Moon.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,24 +22,24 @@
     </div>
 
     <form id="menu">
-      <h1>Chick <small>vs.</small> Frog</h1>
+      <h1><span>Chick</span> <small>VS</small> <span>Frog</span></h1>
       <div class="setup">
-        <fieldset><legend>Players</legend>
-          <label><input type="radio" name="mode" id="mode-cpu" value="cpu" checked><span>Against the computer</span></label>
-          <label><input type="radio" name="mode" id="mode-two" value="two"><span>Two players, one screen</span></label></fieldset>
+        <fieldset><legend>Match mode</legend>
+          <label><input type="radio" name="mode" id="mode-cpu" value="cpu" checked><span>Vs computer</span></label>
+          <label><input type="radio" name="mode" id="mode-two" value="two"><span>Local multiplayer</span></label></fieldset>
         <fieldset class="solo"><legend>You are</legend>
-          <label><input type="radio" name="side" id="side-chick" value="0" checked><span>Chick</span></label>
-          <label><input type="radio" name="side" id="side-frog" value="1"><span>Frog</span></label></fieldset>
-        <fieldset class="solo"><legend>Your opponent is</legend>
+          <label><input type="radio" name="side" id="side-chick" value="0" checked><span><img alt="" src="images/chick.png">Chick</span></label>
+          <label><input type="radio" name="side" id="side-frog" value="1"><span><img alt="" src="images/frog.png">Frog</span></label></fieldset>
+        <fieldset class="solo"><legend>Difficulty</legend>
           <label><input type="radio" name="level" id="level-0" value="0"><span>A hatchling</span></label>
           <label><input type="radio" name="level" id="level-1" value="1" checked><span>A show-off</span></label>
           <label><input type="radio" name="level" id="level-2" value="2"><span>A menace</span></label></fieldset>
-        <fieldset><legend>Where</legend>
-          <label><input type="radio" name="place" id="place-farm" value="farm" checked><span>Farmyard</span></label>
-          <label><input type="radio" name="place" id="place-swamp" value="swamp"><span>Swamp</span></label>
-          <label><input type="radio" name="place" id="place-kitchen" value="kitchen"><span>Kitchen</span></label>
-          <label><input type="radio" name="place" id="place-moon" value="moon"><span>Moon</span></label></fieldset>
-        <div class="go"><button type="submit" id="start" class="big">Start the fight</button><button type="button" id="help0" class="plain">How to play</button></div>
+        <fieldset><legend>Arena</legend>
+          <label><input type="radio" name="place" id="place-farm" value="farm" checked><span><img alt="" src="images/farm.png">Farmyard</span></label>
+          <label><input type="radio" name="place" id="place-swamp" value="swamp"><span><img alt="" src="images/swamp.png">Swamp</span></label>
+          <label><input type="radio" name="place" id="place-kitchen" value="kitchen"><span><img alt="" src="images/kitchen.png">Kitchen</span></label>
+          <label><input type="radio" name="place" id="place-moon" value="moon"><span><img alt="" src="images/moon.png">Moon</span></label></fieldset>
+        <div class="go"><button type="submit" id="start" class="big">Play now</button><button type="button" id="help0" class="plain">How to play</button></div>
       </div>
     </form>
 
