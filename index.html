@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chick vs. Frog</title>
+<meta name="claude:search" content="Chick vs. Frog is a turn-based 2D cartoon artillery game, like Dogs vs. Cats. A chick in an eggshell helmet and a frog in a lily-pad hat walk, hop and lob 18 silly things at each other, from rubber ducks to a cow. Play the computer or a friend on one device, on a farm, swamp, kitchen counter or the Moon.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="menu">
+  <main id="stage">
+    <canvas id="game" aria-label="Battlefield. Hold to charge a throw, release to let go."></canvas>
+
+    <div id="hud" hidden>
+      <section class="hp chick"><b>Chick</b><span class="num" id="hp0">100</span><div class="bar"><i id="bar0"></i></div><p class="chips" id="chips0"></p></section>
+      <section class="wind"><span id="windname">Wind</span><svg id="windarrow" viewBox="0 0 60 24" aria-hidden="true"><path d="M4 9H36V2L56 12 36 22V15H4Z"/></svg><b id="windnum">0</b></section>
+      <section class="hp frog"><b>Frog</b><span class="num" id="hp1">100</span><div class="bar"><i id="bar1"></i></div><p class="chips" id="chips1"></p></section>
+    </div>
+
+    <form id="menu">
+      <h1>Chick <small>vs.</small> Frog</h1>
+      <div class="setup">
+        <fieldset><legend>Players</legend>
+          <label><input type="radio" name="mode" id="mode-cpu" value="cpu" checked><span>Against the computer</span></label>
+          <label><input type="radio" name="mode" id="mode-two" value="two"><span>Two players, one screen</span></label></fieldset>
+        <fieldset class="solo"><legend>You are</legend>
+          <label><input type="radio" name="side" id="side-chick" value="0" checked><span>Chick</span></label>
+          <label><input type="radio" name="side" id="side-frog" value="1"><span>Frog</span></label></fieldset>
+        <fieldset class="solo"><legend>Your opponent is</legend>
+          <label><input type="radio" name="level" id="level-0" value="0"><span>A hatchling</span></label>
+          <label><input type="radio" name="level" id="level-1" value="1" checked><span>A show-off</span></label>
+          <label><input type="radio" name="level" id="level-2" value="2"><span>A menace</span></label></fieldset>
+        <fieldset><legend>Where</legend>
+          <label><input type="radio" name="place" id="place-farm" value="farm" checked><span>Farmyard</span></label>
+          <label><input type="radio" name="place" id="place-swamp" value="swamp"><span>Swamp</span></label>
+          <label><input type="radio" name="place" id="place-kitchen" value="kitchen"><span>Kitchen</span></label>
+          <label><input type="radio" name="place" id="place-moon" value="moon"><span>Moon</span></label></fieldset>
+        <div class="go"><button type="submit" id="start" class="big">Start the fight</button><button type="button" id="help0" class="plain">How to play</button></div>
+      </div>
+    </form>
+
+    <div id="over" hidden role="dialog" aria-labelledby="overtitle">
+      <h2 id="overtitle">Chick wins</h2><p id="overline"></p>
+      <table><thead><tr><th></th><th>Chick</th><th>Frog</th></tr></thead><tbody id="overstats"></tbody></table>
+      <div class="go"><button id="again" class="big">Rematch</button><button id="tomenu" class="plain">Change setup</button></div>
+    </div>
+  </main>
+
+  <footer id="deck" hidden>
+    <div class="top"><p id="line" aria-live="polite"></p>
+      <nav><button id="music" aria-pressed="true">Music on</button><button id="sound" aria-pressed="true">Sound on</button><button id="help1">Help</button><button id="quit">Quit</button></nav></div>
+    <div class="row">
+      <div class="moves" role="group" aria-label="Movement">
+        <button id="left" aria-label="Walk left"><svg viewBox="0 0 24 24"><path d="M16 3 5 12l11 9z"/></svg></button>
+        <button id="hop">Hop</button>
+        <button id="right" aria-label="Walk right"><svg viewBox="0 0 24 24"><path d="M8 3l11 9-11 9z"/></svg></button>
+      </div>
+      <div id="items" role="group" aria-label="Things to throw"></div>
+      <p id="info"><b></b><span></span></p>
+    </div>
+  </footer>
+</div>
+
+<dialog id="guide" aria-labelledby="guidetitle">
+  <div class="head"><h2 id="guidetitle">How to play</h2><button id="closeguide" class="plain">Close</button></div>
+  <dl>
+    <div><dt>Throw</dt><dd>Point at the battlefield to aim, hold to charge, let go to throw. Or aim with ↑ ↓ and hold Space.</dd></div>
+    <div><dt>Walk</dt><dd>← → or A D. You have limited puff each turn, shown under your feet.</dd></div>
+    <div><dt>Hop</dt><dd>W or the Hop button. Free on your own turn.</dd></div>
+    <div><dt>Panic hop</dt><dd>While something flies at you, hop out of the way. You get three per fight. Hold a direction to leap sideways.</dd></div>
+    <div><dt>Pick</dt><dd>Click an item, or press 1 to 5. Your basic never runs out; the others are replaced after use.</dd></div>
+    <div><dt>Crates</dt><dd>Walk into one for soup, a bubble shield, a golden throw (half as strong again) or extra hops.</dd></div>
+  </dl>
+  <h3>Things to throw</h3>
+  <ul id="guidelist"></ul>
+</dialog>
+
+<script src="js/weapons.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
